@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار قواعد الممنوع من الصرف - النسخة العتيقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* --- قسم الـ CSS لتحقيق المظهر العتيق --- */
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #4A352F; /* لون بني داكن */
+    /* رابط صورة الخلفية العتيقة */
+    background: url('https://i.ibb.co/4tLw1bB/vintage-paper.jpg') center/cover no-repeat fixed;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: rgba(77,46,28,0.95);
+    color: #FFD700; /* لون ذهبي نقي */
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 3em;
+    font-weight: 700;
+    border-bottom: 7px solid #C4A484; /* لون برونزي */
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+.question {
+    margin: 30px 0;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255, 250, 230, 0.95); /* خلفية فاتحة عتيقة */
+    border: 3px solid #C4A484;
+    border-left: 10px solid #D4AF37; /* شريط ذهبي أيسر */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: transform 0.4s, box-shadow 0.4s;
+    width: 90%;
+    max-width: 480px;
+    position: relative;
+    animation: fadeSlide 1s ease forwards;
+}
+
+.question:nth-child(odd) {
+    margin-left: 0;
+    margin-right: auto;
+    animation-delay: 0.2s;
+}
+
+.question:nth-child(even) {
+    margin-right: 0;
+    margin-left: auto;
+    border-right: 10px solid #D4AF37; /* شريط ذهبي أيمن */
+    border-left: 3px solid #C4A484;
+    background: rgba(255, 245, 215, 0.95);
+    animation-delay: 0.4s;
+}
+
+.question:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+@keyframes fadeSlide {
+    0% {opacity: 0; transform: translateY(50px) scale(0.95);}
+    100% {opacity:1; transform: translateY(0) scale(1);}
+}
+
+.question p {
+    font-weight: bold;
+    font-size: 1.35em;
+    color: #6D4C41;
+    border-bottom: 1px dashed #C4A484;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.options {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.options li {
+    margin: 10px 0;
+    font-size: 1.1em;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.options li:hover {
+    transform: translateX(8px);
+    color: #9C7E5F;
+}
+
+.options label {
+    display: block;
+    padding: 5px;
+}
+
+.options input[type="radio"] {
+    margin-left: 10px;
+    transform: scale(1.2);
+}
+
+button {
+    display: block;
+    margin: 60px auto;
+    padding: 20px 50px;
+    font-size: 1.8em;
+    font-weight: bold;
+    border: 3px solid #C4A484;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FFD700, #F0E68C);
+    color: #4A352F;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    text-shadow: 1px 1px 3px #8B4513;
+}
+
+.score {
+    text-align: center;
+    font-size: 2.5em;
+    margin-top: 40px;
+    padding: 20px;
+    color: #8B4513;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin: 80px 0 30px 0;
+    font-size: 1.1em;
+    color: #4A352F;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 15px;
+    line-height: 0;
+}
+
+footer img {
+    width: 45px;
+    vertical-align: middle;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+footer img:hover {
+    transform: scale(1.5) rotate(-10deg);
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.8));
+}
+
+@media (max-width: 600px) {
+    .question {
+        width: 100%;
+        max-width: none;
+    }
+    .question:nth-child(even) {
+        border-right: 3px solid #C4A484;
+        border-left: 10px solid #D4AF37;
+    }
+}
+</style>
+</head>
+<body>
+<header>اختبار قواعد الممنوع من الصرف</header>
+<div class="container" id="quiz-container"></div>
+<div class="score" id="score"></div>
+
+<footer>
+    صُمم بواسطة مينا سامي<br>
+    <a href="https://www.facebook.com/share/1DVEywLp2p/" target="_blank" title="صفحة فيسبوك">
+        <img src="https://i.ibb.co/2g9kzQx/facebook-cartoon-small.png" alt="Facebook Page">
+    </a>
+</footer>
+
+<script>
+/* --- قسم الـ JavaScript مع الأسئلة المصححة نحويًا --- */
+const quizData = [
+    {question: "اختر الكلمة الممنوعة من الصرف لكونها على وزن 'أفعل':", options: ["أحمد", "مستشفى", "فلاح", "كاتب"], answer: 0}, // أحمد (علم على وزن الفعل)
+    {question: "أي من الأسماء التالية ممنوع من الصرف لعِلَّتين؟", options: ["خديجة", "كتاب", "مدينة", "حديقة"], answer: 0}, // خديجة (علم مؤنث)
+    {question: "ما الكلمة الممنوعة من الصرف لانتهاءها بألف التأنيث الممدودة؟", options: ["علي", "جميل", "أصدقاء", "صحراء"], answer: 3}, // صحراء
+    {question: "الكلمة 'مصطفى' تعتبر ممنوعة من الصرف بسبب:", options: ["ألف التأنيث المقصورة", "صيغة منتهى الجموع", "العلمية ووزن الفعل", "العلمية والأعجمية"], answer: 0},
+    {question: "أي من الكلمات التالية ممنوعة من الصرف لكونها عِلماً أعجمياً؟", options: ["زهرة", "شجرة", "إبراهيم", "بيت"], answer: 2}, // إبراهيم
+    {question: "أي الكلمات التالية تدل على صيغة منتهى الجموع؟", options: ["مساجد", "مدينة", "قرية", "بيت"], answer: 0}, // مساجد
+    {question: "أي من الأسماء التالية ممنوع من الصرف للعلمية ووزن (فُعَل)؟", options: ["يوسف", "كتاب", "عمر", "معلم"], answer: 2}, // عمر
+    {question: "كلمة 'أحمر' ممنوعة من الصرف لأنها:", options: ["صفة على وزن أفعل", "علم مؤنث", "صيغة منتهى الجموع", "اسم أعجمي"], answer: 0},
+    {question: "الكلمة 'مكة' ممنوعة من الصرف لأنها:", options: ["علم مؤنث حقيقي", "علم مؤنث لفظي", "صفة على وزن فعلاء", "منتهية بألف مقصورة"], answer: 0},
+    {question: "اختر الكلمة التي تُجرّ بالفتحة إذا لم تُعرف بـ (ال) أو بالإضافة:", options: ["محمد", "معاهد", "طالب", "معلم"], answer: 1}, // معاهد (صيغة منتهى الجموع)
+    {question: "أي من الأسماء التالية مرفوعة بالضمة دون تنوين؟", options: ["فاطمة", "سعيد", "بيت", "كتاب"], answer: 0}, // فاطمة (علم مؤنث)
+    {question: "اختر الممنوع من الصرف:", options: ["هند", "شجرة", "فلاح", "كتاب"], answer: 0}, // هند (علم مؤنث ثلاثي ساكن الوسط)
+    {question: "الكلمة 'سلسبيل' ممنوعة من الصرف لأنها:", options: ["علم أعجمي", "علم على وزن الفعل", "علم مؤنث", "صفة على وزن فعلاء"], answer: 2}, // علم مؤنث
+    {question: "أي من الأسماء التالية ممنوعة من الصرف؟", options: ["مناهل", "كتاب", "بيت", "مدرسة"], answer: 0}, // مناهل (صيغة منتهى الجموع)
+    {question: "اختر الكلمة الممنوعة من الصرف لانتهاءها بألف التأنيث الممدودة:", options: ["علياء", "حديقة", "مدينة", "فلاح"], answer: 0}, // علياء
+];
+
+const container = document.getElementById('quiz-container');
+const scoreDiv = document.getElementById('score');
+let score = 0;
+let answered = false;
+
+function loadQuiz() {
+    quizData.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question');
+
+        const questionText = document.createElement('p');
+        questionText.innerText = `${index + 1}. ${q.question}`;
+        questionDiv.appendChild(questionText);
+
+        const optionsList = document.createElement('ul');
+        optionsList.classList.add('options');
+
+        q.options.forEach((option, i) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<label><input type="radio" name="question${index}" value="${i}"> ${option}</label>`;
+            optionsList.appendChild(li);
+        });
+
+        questionDiv.appendChild(optionsList);
+        container.appendChild(questionDiv);
+    });
+
+    const submitButton = document.createElement('button');
+    submitButton.innerText = "احسب نتيجتي";
+    submitButton.addEventListener('click', calculateScore);
+    container.appendChild(submitButton);
+}
+
+function calculateScore() {
+    if (answered) return;
+
+    score = 0;
+    quizData.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="question${index}"]:checked`);
+        const questionDiv = document.querySelectorAll('.question')[index];
+
+        questionDiv.style.backgroundColor = '';
+        questionDiv.style.border = '3px solid #C4A484';
+
+        if(selected) {
+            if(parseInt(selected.value) === q.answer) {
+                score++;
+                // تلوين الإجابة الصحيحة باللون الأخضر الفاتح
+                questionDiv.style.backgroundColor = 'rgba(180, 255, 180, 0.8)';
+            } else {
+                // تلوين الإجابة الخاطئة باللون الأحمر الفاتح
+                questionDiv.style.backgroundColor = 'rgba(255, 180, 180, 0.8)';
+            }
+        }
+    });
+
+    // عرض النتيجة
+    scoreDiv.innerText = `✅ لقد حصلت على ${score} من ${quizData.length} درجة!`;
+    scoreDiv.style.display = 'block';
+
+    answered = true;
+
+    // تغيير نص الزر بعد الإجابة
+    const button = container.querySelector('button');
+    button.innerText = "النتيجة النهائية";
+    button.disabled = true;
+    
+    // سكرول (انتقال سلس) للنتيجة
+    scoreDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
